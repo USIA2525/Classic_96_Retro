@@ -1,0 +1,612 @@
+/* ==========================================================================
+   Classic 96 Retro UI Mod for Vivaldi (v1.0 Public Release)
+   Companion Custom CSS for the "Classic 96 Retro" Vivaldi Theme
+   License: MIT
+   ========================================================================== */
+
+:root {
+  --c96-face: #c0c0c0;
+  --c96-face-light: #dfdfdf;
+  --c96-highlight: #ffffff;
+  --c96-shadow: #808080;
+  --c96-dkshadow: #000000;
+  --c96-navy: #000080;
+  --c96-inactive: #808080;
+  --c96-font: "MS PGothic", "MS UI Gothic", "Tahoma", "Segoe UI", sans-serif;
+  --c96-address-label: "Address";
+}
+
+:root:lang(ja) {
+  --c96-address-label: "アドレス";
+}
+
+/* --------------------------------------------------------------------------
+   1. Top Header & Settings / Popup Window Titlebar (White Text on #000080)
+   -------------------------------------------------------------------------- */
+#browser #header {
+  background-color: var(--c96-navy) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid var(--c96-dkshadow) !important;
+  border-radius: 0 !important;
+  font-family: var(--c96-font) !important;
+}
+
+#browser #header #pagetitle,
+#browser #header #pagetitle > span,
+#browser #header .pagetitle,
+#browser #header h1,
+#browser #header .title {
+  color: #ffffff !important;
+  font-weight: bold !important;
+  font-family: var(--c96-font) !important;
+}
+
+#browser.isblurred #header {
+  background-color: var(--c96-inactive) !important;
+  color: #dfdfdf !important;
+}
+
+#browser.isblurred #header #pagetitle,
+#browser.isblurred #header #pagetitle > span,
+#browser.isblurred #header .pagetitle,
+#browser.isblurred #header h1,
+#browser.isblurred #header .title {
+  color: #dfdfdf !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Main Toolbar: Classic 1996 #C0C0C0 3D Beveled Bar
+   -------------------------------------------------------------------------- */
+#browser .mainbar {
+  background-color: var(--c96-face) !important;
+  border-bottom: 1px solid var(--c96-dkshadow) !important;
+  box-shadow:
+    inset 0 1px 0 var(--c96-highlight),
+    inset 0 -1px 0 var(--c96-shadow) !important;
+  max-width: 100vw !important;
+  overflow: hidden !important;
+}
+
+#browser .mainbar .toolbar-mainbar {
+  background: transparent !important;
+  min-height: 36px !important;
+  max-width: 100% !important;
+  align-items: center !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Classic 3D Toolbar Buttons (24x24 Pixel-Art Icons, Wide Badges Safe)
+   -------------------------------------------------------------------------- */
+#browser .mainbar .toolbar-mainbar .button-toolbar {
+  overflow: visible !important;
+}
+
+#browser .mainbar .toolbar-mainbar .button-toolbar > button {
+  height: 30px !important;
+  width: auto !important;
+  min-width: 30px !important;
+  padding: 2px 4px !important;
+  border-radius: 0 !important;
+  border: 1px solid transparent !important;
+  background-color: transparent !important;
+  color: #000000 !important;
+  font-family: var(--c96-font) !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+#browser .mainbar .toolbar-mainbar .button-toolbar > button:hover:not(:disabled) {
+  background-color: var(--c96-face) !important;
+  border-top: 1px solid var(--c96-highlight) !important;
+  border-left: 1px solid var(--c96-highlight) !important;
+  border-right: 1px solid var(--c96-shadow) !important;
+  border-bottom: 1px solid var(--c96-shadow) !important;
+}
+
+#browser .mainbar .toolbar-mainbar .button-toolbar > button:active:not(:disabled) {
+  background-color: var(--c96-face) !important;
+  border-top: 1px solid var(--c96-shadow) !important;
+  border-left: 1px solid var(--c96-shadow) !important;
+  border-right: 1px solid var(--c96-highlight) !important;
+  border-bottom: 1px solid var(--c96-highlight) !important;
+  transform: translate(1px, 1px);
+}
+
+/* Keep wide badges (such as VPN) unclipped */
+#browser .mainbar .toolbar-mainbar .button-toolbar > button svg,
+#browser .mainbar .toolbar-mainbar .button-toolbar > button img {
+  width: auto !important;
+  max-width: none !important;
+  height: 24px !important;
+  overflow: visible !important;
+  image-rendering: pixelated;
+}
+
+/* Navigation & panel icons: bold 24x24 pixel art */
+#browser .mainbar .toolbar-mainbar button[name="Back"] svg,
+#browser .mainbar .toolbar-mainbar button[name="Forward"] svg,
+#browser .mainbar .toolbar-mainbar button[name="Reload"] svg,
+#browser .mainbar .toolbar-mainbar button[name="Stop"] svg,
+#browser .mainbar .toolbar-mainbar button[name="Home"] svg,
+#browser .mainbar .toolbar-mainbar button[name="PanelToggle"] svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* Keep extension icons tidy at 18px */
+#browser .mainbar .toolbar-extensions button svg,
+#browser .mainbar .toolbar-extensions button img {
+  height: 18px !important;
+}
+
+#browser .mainbar .toolbar-extensions::before {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 22px;
+  margin: 0 3px;
+  border-left: 1px solid var(--c96-shadow);
+  border-right: 1px solid var(--c96-highlight);
+  align-self: center;
+}
+
+/* --------------------------------------------------------------------------
+   4. Top-Right 16-Frame Pixel-Art Globe Throbber (Main Browser Window Only)
+   -------------------------------------------------------------------------- */
+@keyframes c96-globe-sprite {
+  from { background-position: 0px -26px; }
+  to   { background-position: 0px -442px; }
+}
+
+#browser .window-buttongroup {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  padding-right: 2px !important;
+}
+
+#browser:has(.mainbar):not(.popup):not(.is-settingspage) .window-buttongroup::before {
+  content: "";
+  display: inline-block !important;
+  width: 26px !important;
+  height: 26px !important;
+  box-sizing: border-box !important;
+  margin: 0 5px 0 4px !important;
+  flex-shrink: 0 !important;
+  background-color: #000000 !important;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAHACAIAAAA+5J8jAAAJQUlEQVR42u2dvWsbSRjGHxkV7qIiEBcpbNykuGIPVCgQuBQq9roUKQ7ORY6oULoUAusPSGGD4NxZhQNX6MCFipRbpJAhYBWCbOHCjUkKFQoYTte50xUjjWbnc3d2ZO9JMxgSO/aTd3dmdn5+591ngDVsneGsGIHMZvceSNibhr1pyptTMmqRv1RetAFMvxyRT6ODiuanSnq53d1HAKZP39GvD77EAAJEGulSJkUqSnUnV9fk0/ioRr+nrIqUKAKojE9FaQDR5yCsx1RrNhsAKJVeAtiShkkVSRMVl7pM7xFFuSjXVIoAEDfJn2eTGVVMJZpGsbGT6JuyeO2VF22MT6U6tJcmnycAzqJDAP3P/3LftmW85MriP6CK8wCjQwCN8Jh+ZSd4kxB9+f7TPISrazrCpTEC+FC/PDv61mjvNcLjsNWko3US/5W4/MHJKwBBexgf1cLedPAlBp7fjXoLnRaA7erBh/ol+bzR3tPc7eU9JYrsv21XD4hup70PALhshMcIusYuXPYa24lhbxojpHEt7x2rGDfZa5dH2tgpnU2WT5rXuOT6gRtPYatpvnyiKz6fpGOTKGZ7oIjSUadLtYyPPmcPaV2jA3gj1zdzoxPaN89Sq52m7FB7CJYiWuJiZc9SoqILlhqfavCEYyl2NUrFUjrdxU1/++SCMJouUk2M86U77tN18GwyAy4yAJpckVmyyIWzgFbOdO20l6aDfjaWOu/fsAjFKW5XD1QsReekhKVq1cdEV8VSnfb+WXTYCI85liqVSjqWWsTbYkMjaJYAFguWoj2zYKkFl8VNS5Yajm6pFo95DKdIZ2pimrIsxV8mGZJMjBrySc1SyUv2LLU5C21B788atMKQ6QOMNc9SDlhKqpiLpYyK0ryUOVJJ7ONTAHejG3bRlmaRyunlKLwscKrOJOQuGua8lKyx2DId9BHg7Ogbl5BT3tPopCVipUiWRLERHv/6d8CxVJk+eklWaXJ1Xas+0+elOu19tA8JEuhYiihSlopOWmJvMLkkW5YivUGk51xWF7SCLtDMx1IclwXdsB5bsRTlMoH0crCUghrXlaUKlAzyLOVZapNZih1qnqVsWOpu1IsG3bDVXAFLdbqWLEWZh+WJ7eoBBq9sWIpL+FTGp+d9M53Zs5R+j08XKbleEi9VpDm52dcacFH6eUhXw85w1qqVlh1F54N0j49LU5G8FACiSEcrUeTHKWWpGKE0uZdgqaALQAop5ryUhMuCLgKrvJR8j49NJynChP0eHxDWYzNKIs0eX1LRs9QmLLQFvT9r0ApDpg8w1v6fLHU36tWqjzXS5awsRdpwdFurPg57UwcsVRmf3o1ulszjhKW4TEpmlpIilKpx5LNlpKiKoswpO0uZ6qUy7/GJl1wZn0YnreikxdKKuMdHf78p0UcvySoF7eHOT88qL9rsVYssReWk+1xlNk/F1kvRocO2f/4cA/j4Y7/R3kOgzLBkYylgXPrjjX1eSsJSQvlVYVkqbrK8t5YsVaBkkGcpz1KbzFLsUMvAUtFJi9COY5aiezV6lsqQl+JSFEQ3F0uJSJGXpVSQomIpM/akaalYSqUrFhKlZSlVvRS/x2dRL0WCJR/SGEWWonNSzlLD0e1vr/cdsxQnRPN7zuqlFHXsTZu8FN3je/vkAkCCyzDnPft6qdnXGq+IZe25WVSc/oR22KwZjdGz1IYstAW9P2vQCkOmDzDWVsJSu7uPzvs3jllKyjz2LMUBgAOW0qCKs7xULpbKSlRpWcpIPplZaroKlqIIpYnRzFJ0z88lS1FFlqUoQm1XAa5e3I6lJHXsdVmBkx1LJdBMqOvOkJd6++QCvy/Sb6qHg/o9vpLiOTYgNXBRp8tRFKu4fixVoGSQZynPUpvMUjaeCI5ZSrqJYs9S0rxHLpYyvnWXmaXSvsdnwVLu81KOWUq1x5eLpcTa85QsRefkPbLUdvXg0/f5dyjrpZzlpbRaZpbS1UuZWKrE0Q6Ajz9+4bkMOWrPwbyYkJgqWRQ9S63ZQlvQ+7MGzXsiFJilOKrwLLX2LLXaPb68LPXy/SfqYOCMpThPhO3qwXm/J5mLTvJSSX+p7CzFuqM5Y6nZbMBSlDG0VCzFvd5pqD33ngiepXzzLLW6aWrjibBaliIrQl6vTumyul09yOXVKW13o140XYW/VNxUeSLkYymFs+ZmshSdk/fIUqp4neWlcrGUYY/POi+l85eyYylkeo/Ps9TGLLQFvT9r0LwngmOWcu97Pl9Bn76DK99ztk2fvnPje8428h4fAb/78OrUEUqaxllBOWWpTL7nGVjq6NtqWIqp0+FZivpLZWMphceS3F8qLUvFTaa3PEt5lip4MsizlGepTWaph/ZEWNUZMiydUVHqtSBlqa2ULCV9j49okQ921XjoPT62IpszhMrLUstSn2Be7uuMpeb+Uu5Zinh1MizFeyLYsFR7D3orKBuWCpznpbQnydiylNoGy7PUprGU90RY++Y9EQrMUuIbbaSMOFe9lGg1lKZeysBS+vf43LBUSn8pM/akeZvP3vechLlEs4UBaC6WQp7z+FQsZTyPz+AvJWUpzsSAvCknzc3IvTqHo1sD/yxgz5FXZ57z+OQslVR0ylILOnPHUiZFeE8Ez1K+eZbKOU2L5C8lMk9efynuyBNY155PjfmjrLXn0qN48+alUhkiMOfxZfM9F45laenpDHnP48uZl4LqPD4mL5XBX4rdgk6wVD5/qZbEX6q9p3GDSsVSEn+pOJ+/FC/HiLrY4xNOS3bHUo79pYIudRL1LFXIhbag92cNmvdEcMxS7v2lWObJW3vOuSxIdbPlpTRuUGSfK/ocZMtL5TyPz8Zfynjiy5aRoliQWm3tuYM9Pi7eu1EPcVPc4zP7S4XvOxyd0c1N4x6fLi8ldgjvY6AvwpKy1N2olziPTzxAT1GEdY/+UgBe1x/pU2Yaf6kULEXtzr2/lGcpz1Kepe6HpYrkiZC+9rycUpH/BRVhgEh1hkzaeikRWDKzlCpGUTdv7fmcJ77DSD7Kk1nSnEeTgaU0HMnv8aVnKWm85/0b/gwZgaXonCxzLDW5ugaOuGA5ZPtQv5y7YSZZitRHQeUvldx4fA6waHYpSf5Y5KVk9VKwyUsZPBG09VKmM2TUluy5z5CJ5YqepTZhoS3E/fkPqE822hhMm1QAAAAASUVORK5CYII=") !important;
+  background-repeat: repeat-y !important;
+  background-size: 26px 416px !important;
+  background-position: 0px 0px;
+  image-rendering: pixelated !important;
+  border-top: 1px solid var(--c96-shadow) !important;
+  border-left: 1px solid var(--c96-shadow) !important;
+  border-right: 1px solid var(--c96-highlight) !important;
+  border-bottom: 1px solid var(--c96-highlight) !important;
+  box-shadow: inset 1px 1px 0 #000000 !important;
+  animation: none;
+}
+
+#browser:has(.mainbar):not(.popup):not(.is-settingspage):has(.pageload.progressing) .window-buttongroup::before,
+#browser:has(.mainbar):not(.popup):not(.is-settingspage):has(.pageload:not(.unstarted):not(.progress-done)) .window-buttongroup::before,
+#browser:has(.mainbar):not(.popup):not(.is-settingspage):has(.tab.active .progress-indicator.progressing) .window-buttongroup::before,
+#browser:has(.mainbar):not(.popup):not(.is-settingspage):has(.tab.active .progress-indicator:not(.progress-done)) .window-buttongroup::before,
+#browser:has(.mainbar):not(.popup):not(.is-settingspage):has(.tab.active.is-loading) .window-buttongroup::before,
+#browser:has(.mainbar):not(.popup):not(.is-settingspage):has(.mainbar button[name="Stop"]) .window-buttongroup::before,
+#browser:has(.mainbar):not(.popup):not(.is-settingspage):has(.mainbar button[title*="中止"]) .window-buttongroup::before,
+#browser:has(.mainbar):not(.popup):not(.is-settingspage):has(.mainbar button[title*="Stop"]) .window-buttongroup::before {
+  animation: c96-globe-sprite 0.9s steps(16) infinite !important;
+}
+
+#browser .window-buttongroup button {
+  background-color: var(--c96-face) !important;
+  color: #000000 !important;
+  border-radius: 0 !important;
+  border-top: 1px solid var(--c96-highlight) !important;
+  border-left: 1px solid var(--c96-highlight) !important;
+  border-right: 1px solid var(--c96-dkshadow) !important;
+  border-bottom: 1px solid var(--c96-dkshadow) !important;
+  box-shadow: inset -1px -1px 0 var(--c96-shadow) !important;
+  height: 22px !important;
+  width: 24px !important;
+  margin: 0 1px !important;
+}
+
+#browser .window-buttongroup button svg {
+  color: #000000 !important;
+  fill: #000000 !important;
+}
+
+#browser .window-buttongroup button:active {
+  border-top: 1px solid var(--c96-shadow) !important;
+  border-left: 1px solid var(--c96-shadow) !important;
+  border-right: 1px solid var(--c96-highlight) !important;
+  border-bottom: 1px solid var(--c96-highlight) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Classic Retro Address Bar (Auto-localized Label + Sunken White + Dropdown)
+   -------------------------------------------------------------------------- */
+#browser .mainbar .UrlBar-AddressField {
+  flex: 1 1 60px !important;
+  min-width: 48px !important;
+  height: 24px !important;
+  margin: 0 4px !important;
+  border-radius: 0 !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-top: 1px solid var(--c96-shadow) !important;
+  border-left: 1px solid var(--c96-shadow) !important;
+  border-right: 1px solid var(--c96-highlight) !important;
+  border-bottom: 1px solid var(--c96-highlight) !important;
+  box-shadow: inset 1px 1px 0 var(--c96-dkshadow) !important;
+  font-family: var(--c96-font) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+#browser .mainbar .UrlBar-AddressField::before {
+  content: var(--c96-address-label);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 8px;
+  margin-right: 4px;
+  background-color: var(--c96-face);
+  color: #000000;
+  font-size: 11px;
+  font-family: var(--c96-font);
+  border-right: 1px solid var(--c96-shadow);
+  flex-shrink: 0;
+}
+
+#browser .mainbar .UrlBar-AddressField::after {
+  content: "▼";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: calc(100% - 2px);
+  margin: 1px;
+  background-color: var(--c96-face);
+  color: #000000;
+  font-size: 8px;
+  border-top: 1px solid var(--c96-highlight);
+  border-left: 1px solid var(--c96-highlight);
+  border-right: 1px solid var(--c96-dkshadow);
+  border-bottom: 1px solid var(--c96-dkshadow);
+  box-shadow: inset -1px -1px 0 var(--c96-shadow);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+#browser .UrlBar-AddressField .pageload-indicator {
+  opacity: 0 !important;
+}
+
+#browser .mainbar .UrlBar-AddressField:focus-within {
+  outline: 1px dotted #000000 !important;
+}
+
+#browser .mainbar .UrlBar-AddressField input::selection {
+  background-color: var(--c96-navy) !important;
+  color: #ffffff !important;
+}
+
+#browser .mainbar .UrlBar-AddressField button {
+  height: 20px !important;
+  min-width: 20px !important;
+  padding: 0 2px !important;
+  border-radius: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Bottom Status Bar: In-Flow Segmented Progress Meter + Diagonal Resize Grip
+   -------------------------------------------------------------------------- */
+@keyframes c96-comm-meter {
+  0%   { background-size: 0% 100%; }
+  100% { background-size: 100% 100%; }
+}
+
+#browser .toolbar-statusbar {
+  background-color: var(--c96-face) !important;
+  border-top: 1px solid var(--c96-highlight) !important;
+  box-shadow: inset 0 1px 0 var(--c96-face-light) !important;
+  color: #000000 !important;
+  font-family: var(--c96-font) !important;
+  font-size: 11px !important;
+  height: 26px !important;
+  padding: 2px 16px 2px 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  background-image: linear-gradient(
+    -45deg,
+    transparent 0px, transparent 2px,
+    #808080 2px, #808080 3px,
+    #ffffff 3px, #ffffff 4px,
+    transparent 4px, transparent 6px,
+    #808080 6px, #808080 7px,
+    #ffffff 7px, #ffffff 8px,
+    transparent 8px, transparent 10px,
+    #808080 10px, #808080 11px,
+    #ffffff 11px, #ffffff 12px,
+    transparent 12px
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 2px bottom 2px !important;
+  background-size: 12px 12px !important;
+}
+
+#browser .toolbar-statusbar .StatusInfo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  margin: 0 4px !important;
+  padding: 0 !important;
+  height: 20px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+#browser .toolbar-statusbar .StatusInfo .StatusInfo-Content {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 18px !important;
+  line-height: 16px !important;
+  padding: 0 6px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  background-color: var(--c96-face) !important;
+  color: #000000 !important;
+  font-family: var(--c96-font) !important;
+  font-size: 11px !important;
+  border-top: 1px solid var(--c96-shadow) !important;
+  border-left: 1px solid var(--c96-shadow) !important;
+  border-right: 1px solid var(--c96-highlight) !important;
+  border-bottom: 1px solid var(--c96-highlight) !important;
+  box-sizing: border-box !important;
+}
+
+#browser .toolbar-statusbar .StatusInfo:not(.StatusInfo--Visible) .StatusInfo-Content {
+  color: transparent !important;
+}
+
+#browser .toolbar-statusbar .StatusInfo::after {
+  content: "";
+  display: block !important;
+  position: static !important;
+  flex: 0 0 128px !important;
+  height: 18px !important;
+  margin-left: 4px !important;
+  box-sizing: border-box !important;
+  background-color: var(--c96-face) !important;
+  border-top: 1px solid var(--c96-shadow) !important;
+  border-left: 1px solid var(--c96-shadow) !important;
+  border-right: 1px solid var(--c96-highlight) !important;
+  border-bottom: 1px solid var(--c96-highlight) !important;
+  box-shadow: inset 1px 1px 0 #404040 !important;
+  padding: 2px !important;
+  background-clip: content-box !important;
+  background-repeat: no-repeat !important;
+  background-position: left center !important;
+  background-size: 0% 100%;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--c96-navy) 0px,
+    var(--c96-navy) 6px,
+    var(--c96-face) 6px,
+    var(--c96-face) 8px
+  ) !important;
+  animation: none;
+}
+
+#browser:has(.pageload.progressing) .toolbar-statusbar .StatusInfo::after,
+#browser:has(.pageload:not(.unstarted):not(.progress-done)) .toolbar-statusbar .StatusInfo::after,
+#browser:has(.tab.active .progress-indicator.progressing) .toolbar-statusbar .StatusInfo::after,
+#browser:has(.tab.active .progress-indicator:not(.progress-done)) .toolbar-statusbar .StatusInfo::after,
+#browser:has(.tab.active.is-loading) .toolbar-statusbar .StatusInfo::after,
+#browser:has(.mainbar button[name="Stop"]) .toolbar-statusbar .StatusInfo::after,
+#browser:has(.mainbar button[title*="中止"]) .toolbar-statusbar .StatusInfo::after,
+#browser:has(.mainbar button[title*="Stop"]) .toolbar-statusbar .StatusInfo::after {
+  animation: c96-comm-meter 0.75s steps(15) infinite !important;
+}
+
+#browser .toolbar-statusbar .button-toolbar {
+  border-top: 1px solid var(--c96-shadow) !important;
+  border-left: 1px solid var(--c96-shadow) !important;
+  border-right: 1px solid var(--c96-highlight) !important;
+  border-bottom: 1px solid var(--c96-highlight) !important;
+  margin: 0 1px !important;
+  height: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+#browser .toolbar-statusbar .button-toolbar > button {
+  height: 18px !important;
+  min-height: 18px !important;
+  padding: 0 4px !important;
+  border-radius: 0 !important;
+  color: #000000 !important;
+  font-family: var(--c96-font) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+#browser .toolbar-statusbar .button-toolbar > button svg,
+#browser .toolbar-statusbar .button-toolbar > button img {
+  width: 14px !important;
+  height: 14px !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+  flex-shrink: 0 !important;
+}
+
+#browser .toolbar-statusbar input[type="range"] {
+  -webkit-appearance: none !important;
+  background: transparent !important;
+}
+
+#browser .toolbar-statusbar input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px !important;
+  background: var(--c96-face) !important;
+  border-top: 1px solid var(--c96-shadow) !important;
+  border-left: 1px solid var(--c96-shadow) !important;
+  border-right: 1px solid var(--c96-highlight) !important;
+  border-bottom: 1px solid var(--c96-highlight) !important;
+}
+
+#browser .toolbar-statusbar input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  width: 10px !important;
+  height: 14px !important;
+  margin-top: -6px !important;
+  border-radius: 0 !important;
+  background: var(--c96-face) !important;
+  border-top: 1px solid var(--c96-highlight) !important;
+  border-left: 1px solid var(--c96-highlight) !important;
+  border-right: 1px solid var(--c96-dkshadow) !important;
+  border-bottom: 1px solid var(--c96-dkshadow) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Narrow-Window Responsive Protection
+   -------------------------------------------------------------------------- */
+@media (max-width: 1050px) {
+  #browser .toolbar-statusbar .StatusInfo::after {
+    flex: 0 0 84px !important;
+  }
+}
+
+@media (max-width: 860px) {
+  #browser .toolbar-statusbar .StatusInfo::after {
+    display: none !important;
+  }
+  #browser .mainbar .UrlBar-AddressField::before {
+    padding: 0 5px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 720px) {
+  #browser .mainbar .UrlBar-AddressField::before,
+  #browser .mainbar .UrlBar-AddressField::after {
+    display: none !important;
+  }
+  #browser .mainbar .toolbar-extensions::before {
+    display: none !important;
+  }
+  #browser .toolbar-statusbar .page-zoom-controls input[type="range"] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 580px) {
+  #browser .mainbar .toolbar-mainbar .button-toolbar > button {
+    min-width: 24px !important;
+    padding: 1px 2px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Tabs, Bookmarks Bar, Side Panel, Viewport Frame & Classic 3D Scrollbars
+   -------------------------------------------------------------------------- */
+#browser .tab-position .tab {
+  border-radius: 0 !important;
+  background-color: var(--c96-face) !important;
+  color: #000000 !important;
+  border-top: 1px solid var(--c96-highlight) !important;
+  border-left: 1px solid var(--c96-highlight) !important;
+  border-right: 1px solid var(--c96-dkshadow) !important;
+  border-bottom: 1px solid var(--c96-dkshadow) !important;
+  box-shadow: inset -1px -1px 0 var(--c96-shadow) !important;
+  font-family: var(--c96-font) !important;
+}
+
+#browser .tab-position .tab.active {
+  background-color: var(--c96-navy) !important;
+  color: #ffffff !important;
+  border-top: 1px solid var(--c96-dkshadow) !important;
+  border-left: 1px solid var(--c96-dkshadow) !important;
+  border-right: 1px solid var(--c96-highlight) !important;
+  border-bottom: 1px solid var(--c96-highlight) !important;
+  font-weight: bold !important;
+}
+
+#browser #tabs-tabbar-container.left,
+#browser #tabs-tabbar-container.right {
+  background-color: var(--c96-face) !important;
+  border-right: 1px solid var(--c96-dkshadow) !important;
+  box-shadow: inset -1px 0 0 var(--c96-shadow) !important;
+}
+
+#browser .bookmark-bar {
+  background-color: var(--c96-face) !important;
+  border-bottom: 1px solid var(--c96-dkshadow) !important;
+  box-shadow:
+    inset 0 1px 0 var(--c96-highlight),
+    inset 0 -1px 0 var(--c96-shadow) !important;
+  font-family: var(--c96-font) !important;
+}
+
+#browser .bookmark-bar button {
+  border-radius: 0 !important;
+  border: 1px solid transparent !important;
+  color: #000000 !important;
+}
+
+#browser .bookmark-bar button:hover {
+  border-top: 1px solid var(--c96-highlight) !important;
+  border-left: 1px solid var(--c96-highlight) !important;
+  border-right: 1px solid var(--c96-shadow) !important;
+  border-bottom: 1px solid var(--c96-shadow) !important;
+}
+
+#browser #panels-container {
+  background-color: var(--c96-face) !important;
+  border-right: 1px solid var(--c96-dkshadow) !important;
+  box-shadow: inset -1px 0 0 var(--c96-shadow) !important;
+}
+
+#browser #webview-container {
+  border-top: 2px solid var(--c96-shadow) !important;
+  border-left: 2px solid var(--c96-shadow) !important;
+  box-shadow: inset 1px 1px 0 var(--c96-dkshadow) !important;
+}
+
+#browser ::-webkit-scrollbar {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+#browser ::-webkit-scrollbar-track {
+  background-color: #dfdfdf !important;
+  background-image: repeating-conic-gradient(#dfdfdf 0% 25%, #c0c0c0 0% 50%) !important;
+  background-size: 2px 2px !important;
+}
+
+#browser ::-webkit-scrollbar-thumb {
+  background-color: var(--c96-face) !important;
+  border-radius: 0 !important;
+  border-top: 1px solid var(--c96-highlight) !important;
+  border-left: 1px solid var(--c96-highlight) !important;
+  border-right: 1px solid var(--c96-dkshadow) !important;
+  border-bottom: 1px solid var(--c96-dkshadow) !important;
+  box-shadow: inset -1px -1px 0 var(--c96-shadow) !important;
+}
