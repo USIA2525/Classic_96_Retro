@@ -75,7 +75,7 @@
   overflow: visible !important;
 }
 
-/* Keep URL autocomplete dropdown floating cleanly above the page */
+/* Keep URL autocomplete dropdown square & 3D without altering Vivaldi's z-index stacking */
 #browser .OmniDropdown {
   border-radius: 0 !important;
   border-top: 1px solid var(--c96-highlight) !important;
@@ -83,7 +83,6 @@
   border-right: 1px solid var(--c96-dkshadow) !important;
   border-bottom: 1px solid var(--c96-dkshadow) !important;
   box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35) !important;
-  z-index: 9999 !important;
 }
 
 /* --------------------------------------------------------------------------
